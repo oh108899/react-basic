@@ -29,7 +29,7 @@ function App() {
   let _title = null;
   let _desc = null;
   let _article = null;
-  let _difficulty=null;
+  let _difficulty = null;
 
   const handleChangeMode = useCallback((id) => {
     setMode("read");
@@ -76,8 +76,8 @@ function App() {
     const selected = menus.find(menu => menu.id === id);
     _title = selected.title;
     _desc = selected.desc;
-    _difficulty = selected.difficulty
-    _article = <UpdateArticle title={_title} desc={_desc} difficult={_difficulty} onsubmit={(_title, _desc , _difficulty) => {
+    _difficulty = selected.difficulty;
+    _article = <UpdateArticle title={_title} desc={_desc} difficulty={_difficulty} onsubmit={(_title, _desc , _difficulty) => {
       setMenus(prev=> prev.map(m=> m.id === id? {...m, title:_title, desc:_desc , difficulty:_difficulty}:m))
       setMode('read');
     }} />

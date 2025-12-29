@@ -1,9 +1,10 @@
 import { useState } from "react";
 
-function UpdateArticle({title, desc,difficulty, onsubmit}) {
+function UpdateArticle({title, desc, difficulty, onsubmit}) {
   const [newTitle, setNewTitle] = useState(title)
   const [newDesc, setnewDesc] = useState(desc)
   const [newDifficulty, setNewDifficulty] = useState(difficulty)
+  console.log(newDifficulty)
   return(
     <section>
       <article>
@@ -25,7 +26,9 @@ function UpdateArticle({title, desc,difficulty, onsubmit}) {
           </p>
           <p>
             <label htmlFor="difficulty">난이도:</label>
-            <input type="number" name="difficulty" id="difficulty"/>
+            <input type="number" name="difficulty" id="difficulty" value={newDifficulty} onChange={(e)=>{
+              setNewDifficulty(e.target.value)
+            }} />
           </p>
           <button className="primary">Submit</button>
         </form>
